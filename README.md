@@ -1,3 +1,26 @@
+> [!NOTE]
+> **This is my personal, unofficial fork of T3 Code.** It is not affiliated with or endorsed by T3 Tools, Inc. The original project lives at [pingdotgg/t3code](https://github.com/pingdotgg/t3code).
+
+## About this fork
+
+I only edit the web frontend. The official desktop app still runs the server and keeps all my data; it just loads my build of `apps/web` through **View → Use Custom Frontend…** (see [custom frontends](docs/user/custom-frontends.md)).
+
+The `qol` branch sits on top of the upstream release tag that matches my installed app. When the app updates, I rebase onto the new tag and rebuild:
+
+```sh
+cd apps/web && vp env exec --node 26.14.0 vp build
+```
+
+### Changelog
+
+Currently based on upstream `v0.1.16`.
+
+- **Ctrl+Tab thread switcher** (`apps/web/src/fork/ThreadSwitcher.tsx`)
+  - Hold Ctrl and tap Tab to cycle through recently opened threads; Shift+Tab goes back.
+  - Release Ctrl to open the highlighted thread; Escape cancels.
+
+---
+
 <p align="center">
   <a href="https://t3.codes">
     <img src="./assets/prod/t3-black-web-icon-192x192.png" width="80" height="80" alt="T3 Code logo" />
