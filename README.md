@@ -18,6 +18,7 @@ Currently based on upstream `v0.1.16`.
 - **Ctrl+Tab thread switcher** (`apps/web/src/fork/ThreadSwitcher.tsx`)
   - Hold Ctrl and tap Tab to cycle through recently opened threads; Shift+Tab goes back.
   - Release Ctrl to open the highlighted thread; Escape cancels.
+  - Each row shows the project (with its logo) in an aligned left column, then the thread title, and the machine it runs on (with its icon) on the right.
 
 ---
 
