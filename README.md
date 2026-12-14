@@ -19,6 +19,10 @@ Currently based on upstream `v0.1.16`.
   - Hold Ctrl and tap Tab to cycle through recently opened threads; Shift+Tab goes back.
   - Release Ctrl to open the highlighted thread; Escape cancels.
   - Each row shows the project (with its logo) in an aligned left column, then the thread title, and the machine it runs on (with its icon) on the right.
+- **Cmd+; side chat shortcut** (`apps/web/src/fork/SideChatShortcut.ts`)
+  - Starts a side chat for the open thread, like **+ → Side chat** in the right panel.
+  - Where side chats aren't available (e.g. a draft before its first message), shows a toast with the reason.
+  - Hardcoded rather than in `keybindings.json`, since the installed server rejects command IDs it doesn't know.
 
 ---
 
