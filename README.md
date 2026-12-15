@@ -16,13 +16,16 @@ cd apps/web && vp env exec --node 26.14.0 vp build
 Currently based on upstream `v0.1.16`.
 
 - **Ctrl+Tab thread switcher** (`apps/web/src/fork/ThreadSwitcher.tsx`)
-  - Hold Ctrl and tap Tab to cycle through recently opened threads; Shift+Tab goes back.
+  - Hold Ctrl and tap Tab to cycle through recently opened threads; Shift+Tab goes back. On macOS, N and P also move down and up.
   - Release Ctrl to open the highlighted thread; Escape cancels.
   - Each row shows the project (with its logo) in an aligned left column, then the thread title, and the machine it runs on (with its icon) on the right.
 - **Cmd+; side chat shortcut** (`apps/web/src/fork/SideChatShortcut.ts`)
   - Starts a side chat for the open thread, like **+ → Side chat** in the right panel.
   - Where side chats aren't available (e.g. a draft before its first message), shows a toast with the reason.
   - Hardcoded rather than in `keybindings.json`, since the installed server rejects command IDs it doesn't know.
+- **Ctrl+N / Ctrl+P in menus** (`apps/web/src/fork/MenuCtrlNP.ts`)
+  - On macOS, moves down and up in the Cmd+K palette, dropdowns, pickers, search results, and the composer's `/` and `@` suggestions.
+  - Replayed as arrow keys, so each menu keeps its own navigation. Outside menus, Ctrl+N/P still move the text caret.
 
 ---
 

@@ -11,7 +11,7 @@ import { EnvironmentMachineIcon } from "../components/EnvironmentMachineIcon";
 import { ProjectFavicon } from "../components/ProjectFavicon";
 import { ThreadRowLeadingStatus } from "../components/ThreadStatusIndicators";
 import { usePortalContainer } from "../components/ui/portal-container";
-import { cn } from "../lib/utils";
+import { cn, isMacPlatform } from "../lib/utils";
 import { blockConfirmationShortcut } from "../shortcuts/dispatcher";
 import { useProjects, useVisibleThreadShells } from "../state/entities";
 import { useEnvironments } from "../state/environments";
@@ -48,7 +48,7 @@ function wrapIndex(index: number, length: number) {
 
 /**
  * Ctrl+Tab switcher over recently opened threads. Holding Ctrl keeps it open; Tab and
- * Shift+Tab move the highlight, releasing Ctrl opens it, and Escape cancels.
+ * Shift+Tab (or N and P on macOS) move the highlight, releasing Ctrl opens it, and Escape cancels.
  */
 export function ThreadSwitcher() {
   const threads = useVisibleThreadShells();
@@ -70,6 +70,12 @@ export function ThreadSwitcher() {
     });
   };
 
+  const moveHighlight = (current: SwitcherState, step: number) =>
+    setSwitcher({
+      ...current,
+      highlighted: wrapIndex(current.highlighted + step, current.threads.length),
+    });
+
   const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
     if (switcher && event.key === "Escape") {
       event.preventDefault();
@@ -77,17 +83,26 @@ export function ThreadSwitcher() {
       setSwitcher(null);
       return;
     }
-    if (event.key !== "Tab" || !event.ctrlKey || event.metaKey || event.altKey) return;
+    if (!event.ctrlKey || event.metaKey || event.altKey) return;
+    if (
+      switcher &&
+      !event.shiftKey &&
+      (event.key === "n" || event.key === "p") &&
+      isMacPlatform(navigator.platform)
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
+      moveHighlight(switcher, event.key === "n" ? 1 : -1);
+      return;
+    }
+    if (event.key !== "Tab") return;
     if (event.defaultPrevented || isCommandPaletteOpen() || blockConfirmationShortcut(event))
       return;
     event.preventDefault();
     event.stopPropagation();
     const step = event.shiftKey ? -1 : 1;
     if (switcher) {
-      setSwitcher({
-        ...switcher,
-        highlighted: wrapIndex(switcher.highlighted + step, switcher.threads.length),
-      });
+      moveHighlight(switcher, step);
       return;
     }
     const recent = recentThreads(threads, activeRef);
