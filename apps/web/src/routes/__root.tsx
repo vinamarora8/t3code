@@ -36,6 +36,7 @@ import { DesktopAppActivationCoordinator } from "../components/desktop/DesktopAp
 import { DesktopWebLinkCoordinator } from "../components/desktop/DesktopWebLinkCoordinator";
 import { RunningThreadKeepAlive } from "../components/desktop/RunningThreadKeepAlive";
 import { ReopenClosedViewShortcut } from "../components/ReopenClosedViewShortcut";
+import { MenuCtrlNP } from "../fork/MenuCtrlNP";
 import { ThreadSwitcher } from "../fork/ThreadSwitcher";
 import { isShellLessPage } from "../components/sidebar/mainAppLocation";
 import { ProjectCloneToastCoordinator } from "../components/ProjectCloneToastCoordinator";
@@ -208,6 +209,7 @@ function RootRouteBranch() {
       <SnapShotCoordinator />
       <ReopenClosedViewShortcut />
       <ThreadSwitcher />
+      <MenuCtrlNP />
       {/* Each of these draws in the window the user works in when it opens: see DialogWindow. */}
       <ConfirmDialogHost />
       <WorktreeLayoutApprovalDialogHost />

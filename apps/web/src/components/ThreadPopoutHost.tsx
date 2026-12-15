@@ -7,6 +7,7 @@ import { type CSSProperties, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { ComposerHandleContext } from "../composerHandleContext";
+import { MenuCtrlNP } from "../fork/MenuCtrlNP";
 import { OwnerWindowContext } from "../lib/ownerWindow";
 import { moveWorkspaceFocus, startWorkspaceFocusIn } from "../lib/workspaceFocus";
 import { usePanelAnimationSettings } from "../panelAnimations";
@@ -155,6 +156,7 @@ function ThreadPopoutWindow({ popout }: { readonly popout: ThreadPopout }) {
         <OwnerWindowContext value={popout.window}>
           <PortalContainerContext value={popout.popups}>
             <ConfirmDialogHost />
+            <MenuCtrlNP />
             <SharedTooltipProvider>
               <ComposerHandleContext value={null}>
                 <ChatView
