@@ -1,8 +1,7 @@
-import { msg } from "gt-react";
+import { msg, useMessages } from "gt-react";
 import { useEffect, useEffectEvent } from "react";
 
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
-import { m } from "../i18n/messages";
 import { isMacPlatform } from "../lib/utils";
 
 /**
@@ -14,6 +13,7 @@ export function useSideChatShortcut(input: {
   readonly disabledReason: string | null;
   readonly open: (() => void) | undefined;
 }) {
+  const m = useMessages();
   const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
     const mac = isMacPlatform(navigator.platform);
     const mod = mac ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey;
