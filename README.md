@@ -26,6 +26,11 @@ Currently based on upstream `v0.1.16`.
 - **Ctrl+N / Ctrl+P in menus** (`apps/web/src/fork/MenuCtrlNP.ts`)
   - On macOS, moves down and up in the Cmd+K palette, dropdowns, pickers, search results, and the composer's `/` and `@` suggestions.
   - Replayed as arrow keys, so each menu keeps its own navigation. Outside menus, Ctrl+N/P still move the text caret.
+- **Ctrl+PgUp / Ctrl+PgDn right panel tabs** (`apps/web/src/fork/PanelTabCycle.ts`)
+  - Moves to the previous / next tab in the right panel, wrapping at the ends. On a Mac keyboard, PgUp/PgDn are Fn+↑/↓.
+  - Works while the panel is open, including in thread pop-outs and the pull request and issue pages.
+  - Keeps focus where it was (e.g. the composer), even on terminal and side chat tabs, which normally grab focus. If focus was already in the panel, it moves with the tab.
+  - Doesn't fire while focus is inside a browser tab's page, since that page gets the keys first.
 
 ---
 

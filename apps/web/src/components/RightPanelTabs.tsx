@@ -129,6 +129,7 @@ import { resolvePullRequestReferenceHost } from "./pullRequest/pullRequestDetail
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
 import { observeResize } from "~/lib/observeResize";
 import { isElementOfAnyWindow, useOwnerWindow } from "~/lib/ownerWindow";
+import { usePanelTabCycle } from "../fork/PanelTabCycle";
 import { surfaceShortcutKey } from "~/lib/surfaceShortcutKey";
 import { textDirection } from "~/textDirection";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
@@ -1494,6 +1495,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
       unsubscribe?.();
     };
   }, [props.open, canAddSurface, view]);
+  usePanelTabCycle(props, view);
 
   const handleAddSurfaceMenuKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     const action = surfaceShortcutActionForKey(addSurfaceActions, event.nativeEvent);
