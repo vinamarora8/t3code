@@ -27,6 +27,10 @@ Currently based on upstream `v0.1.17`.
   - Works while the panel is open, including in thread pop-outs and the pull request and issue pages.
   - Keeps focus where it was (e.g. the composer), even on terminal and side chat tabs, which normally grab focus. If focus was already in the panel, it moves with the tab.
   - Doesn't fire while focus is inside a browser tab's page, since that page gets the keys first.
+- **Instant Ctrl+Tab thread switcher** (`apps/web/src/components/recentThreads/RecentThreadSwitcher.tsx`)
+  - Upstream's recent-thread switcher shows its list right away instead of after holding Ctrl for 200ms (`SHOW_DELAY_MS = 0`).
+  - A quick tap still switches to the previous thread, but the list flashes briefly.
+  - Bound in `keybindings.json`: `ctrl+tab` → `thread.recent.next`, `ctrl+shift+tab` → `thread.recent.previous`.
 
 ---
 

@@ -63,7 +63,7 @@ import {
   setRecentThreadSwitcherOpen,
 } from "./recentThreadVisitsStore";
 
-const SHOW_DELAY_MS = 200;
+const SHOW_DELAY_MS = 0;
 const EMPTY_PROVIDER_ENTRIES: ReadonlyMap<string, SidebarProviderEntry> = new Map();
 
 interface SwitcherView {
